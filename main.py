@@ -19,8 +19,8 @@ def main():
 
     summary_prompt_template = PromptTemplate(input_variables=["information"],template = summary_template)
 
-    llm = ChatAnthropic(model ="claude-haiku-4-5",temperature = 0.8, max_tokens = 1024)
-    #llm = ChatOllama(model ="gemma3:270m",temperature = 0.5)
+    #llm = ChatAnthropic(model ="claude-haiku-4-5",temperature = 0.8, max_tokens = 1024)
+    llm = ChatOllama(model ="gemma3:270m",temperature = 0.5)
     chain = summary_prompt_template | llm
     response = chain.invoke(input = {"information" : information})
     print(response.content)
